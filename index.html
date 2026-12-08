@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ee1c27">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="3M Yemen Car Care">
+  <meta name="description" content="3M Yemen Car Care — نظام محاسبة وإدارة متعدد العملات للعمل دون اتصال.">
+  <title>3M Yemen Car Care | نظام الحسابات والإدارة</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="shortcut icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen"></div>
+
+  <div class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand brand-lockup">
+        <img class="brand-wordmark" src="icons/brand-wordmark.png" alt="3M Yemen Car Care">
+        <small class="brand-ar js-center-name-ar">3M اليمن لخدمة السيارات</small>
+      </div>
+      <div class="side-label">القائمة الرئيسية</div>
+      <nav id="main-nav"></nav>
+      <div class="sidebar-bottom">
+        <div class="today-date" id="sidebar-date"></div>
+        <div class="privacy-note">بياناتك محفوظة على هذا الجهاز وتُزامن عند توفر السحابة</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title-row">
+          <button class="mobile-menu-button" id="nav-drawer-open" type="button" aria-label="فتح القائمة" aria-controls="nav-drawer">☰</button>
+          <img class="topbar-logo js-center-logo" src="icons/icon-192.png" alt="3M Yemen Car Care">
+          <div>
+            <div class="eyebrow" id="page-eyebrow">نظرة عامة</div>
+            <h1 id="page-title">حركة المركز اليوم</h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="sync-indicator" id="sync-indicator" title="حالة المزامنة"><span class="sync-dot"></span><span>محلي</span></button>
+          <span class="mode-badge local" id="mode-badge">محلي</span>
+          <div class="user-chip" id="topbar-user"></div>
+          <button class="secondary-button small-button" type="button" data-action="logout">خروج</button>
+          <label class="date-control">التاريخ <input type="date" id="global-date"></label>
+          <button class="primary-button" id="quick-invoice" type="button" data-action="new-invoice">＋ فاتورة جديدة</button>
+        </div>
+      </header>
+
+      <div id="password-banner" class="notice security-notice" hidden></div>
+
+      <section id="page-dashboard" class="page active"></section>
+      <section id="page-invoices" class="page"></section>
+      <section id="page-deferred" class="page"></section>
+      <section id="page-customers" class="page"></section>
+      <section id="page-suppliers" class="page"></section>
+      <section id="page-expenses" class="page"></section>
+      <section id="page-workers" class="page"></section>
+      <section id="page-reports" class="page"></section>
+      <section id="page-migration" class="page"></section>
+      <section id="page-users" class="page"></section>
+      <section id="page-settings" class="page"></section>
+    </main>
+  </div>
+
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <div class="nav-drawer-backdrop" data-drawer-close></div>
+    <aside class="nav-drawer-panel" role="dialog" aria-modal="true" aria-label="قائمة التنقل">
+      <div class="nav-drawer-head">
+        <div class="brand brand-lockup">
+          <img class="brand-wordmark" src="icons/brand-wordmark.png" alt="3M Yemen Car Care">
+          <small class="brand-ar js-center-name-ar">3M اليمن لخدمة السيارات</small>
+        </div>
+        <button class="drawer-close" id="nav-drawer-close" type="button" data-drawer-close aria-label="إغلاق القائمة">×</button>
+      </div>
+      <div class="side-label">كل الأقسام</div>
+      <nav id="drawer-nav"></nav>
+      <div class="sidebar-bottom">
+        <div class="today-date js-drawer-date"></div>
+        <div class="privacy-note">بياناتك محفوظة على هذا الجهاز وتُزامن عند توفر السحابة</div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="print-root" class="print-root" aria-hidden="true"></div>
+
+  <noscript>
+    <div style="padding:30px;text-align:center;font-family:Cairo,Tahoma,sans-serif">يتطلب هذا النظام تشغيل JavaScript. يرجى تمكينه من إعدادات المتصفح.</div>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

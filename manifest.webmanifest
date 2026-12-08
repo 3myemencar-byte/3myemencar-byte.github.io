@@ -1,0 +1,49 @@
+{
+  "id": "./",
+  "name": "3M Yemen Car Care — نظام الحسابات والإدارة",
+  "short_name": "3M Car Care",
+  "description": "نظام محاسبة وإدارة متعدد العملات لمراكز خدمة السيارات — يعمل دون اتصال ويزامن تلقائياً.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#ee1c27",
+  "background_color": "#ffffff",
+  "categories": ["business", "finance", "productivity"],
+  "shortcuts": [
+    {
+      "name": "فاتورة جديدة",
+      "short_name": "فاتورة",
+      "url": "./index.html?action=new-invoice",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "السيارات الآجلة",
+      "short_name": "الآجل",
+      "url": "./index.html?page=deferred",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "التقارير",
+      "short_name": "تقارير",
+      "url": "./index.html?page=reports",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
